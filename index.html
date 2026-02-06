@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes AI Assistant</title>
+    <link rel="stylesheet" href="styles.css?v=2.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>Diabetes AI Assistant</h1>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Model Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="tab-button active" data-tab="diagnose">
+                    <i class="fas fa-stethoscope"></i>
+                    Diagnosis
+                </button>
+                <button class="tab-button" data-tab="manage">
+                    <i class="fas fa-pills"></i>
+                    Management
+                </button>
+                <button class="tab-button" data-tab="assess">
+                    <i class="fas fa-clipboard-list"></i>
+                    Assessment
+                </button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Diagnosis Tab -->
+                <div class="tab-panel active" id="diagnose">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-stethoscope"></i> Diabetes Risk Assessment</h2>
+                        <p>Analyze symptoms and risk factors for diabetes screening</p>
+                    </div>
+                    
+                    <form class="query-form" id="diagnoseForm">
+                        <div class="form-group">
+                            <label for="diagnoseQuery">Describe your symptoms or concerns:</label>
+                            <textarea 
+                                id="diagnoseQuery" 
+                                placeholder="e.g., I have been experiencing increased thirst, frequent urination, and fatigue..."
+                                rows="4"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <!-- Symptoms Group -->
+                        <div class="form-section">
+                            <h3 class="section-title"><i class="fas fa-thermometer-half"></i> Symptoms</h3>
+                            <div class="form-group">
+                                <label>Common Symptoms (select at least 2):<span style="color: #dc3545; margin-left: 5px;">*</span></label>
+                                <div class="checkbox-group" id="symptomsCheckboxGroup">
+                                    <label><input type="checkbox" name="symptoms" value="increased thirst"> Increased thirst</label>
+                                    <label><input type="checkbox" name="symptoms" value="frequent urination"> Frequent urination</label>
+                                    <label><input type="checkbox" name="symptoms" value="fatigue"> Fatigue</label>
+                                    <label><input type="checkbox" name="symptoms" value="blurred vision"> Blurred vision</label>
+                                    <label><input type="checkbox" name="symptoms" value="slow healing"> Slow healing wounds</label>
+                                    <label><input type="checkbox" name="symptoms" value="weight loss"> Unexplained weight loss</label>
+                                    <label><input type="checkbox" name="symptoms" value="tingling"> Tingling in hands/feet</label>
+                                    <label><input type="checkbox" name="symptoms" value="dry mouth"> Dry mouth</label>
+                                </div>
+                                <small style="color: #6c757d; display: block; margin-top: 8px;">
+                                    <i class="fas fa-info-circle"></i> Please select at least 2 symptoms to proceed with risk assessment
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Glucose Group -->
+                        <div class="form-section">
+                            <h3 class="section-title"><i class="fas fa-tint"></i> Glucose Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fastingGlucose">Fasting Glucose Level (mg/dL):</label>
+                                    <input type="number" id="fastingGlucose" placeholder="e.g., 110" min="50" max="400">
+                                </div>
+                                <div class="form-group">
+                                    <label for="randomGlucose">Random Glucose Level (mg/dL):</label>
+                                    <input type="number" id="randomGlucose" placeholder="e.g., 140" min="50" max="400">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hba1c">HbA1c Level (%):</label>
+                                    <input type="number" id="hba1c" placeholder="e.g., 6.5" min="4" max="15" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastTest">Last Blood Test:</label>
+                                    <select id="lastTest">
+                                        <option value="">Select timeframe</option>
+                                        <option value="within_week">Within a week</option>
+                                        <option value="within_month">Within a month</option>
+                                        <option value="within_3months">Within 3 months</option>
+                                        <option value="within_6months">Within 6 months</option>
+                                        <option value="over_6months">Over 6 months ago</option>
+                                        <option value="never">Never tested</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lifestyle Group -->
+                        <div class="form-section">
+                            <h3 class="section-title"><i class="fas fa-heart"></i> Lifestyle & Risk Factors</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Risk Factors:</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" name="riskFactors" value="family history"> Family history</label>
+                                        <label><input type="checkbox" name="riskFactors" value="overweight"> Overweight/Obese</label>
+                                        <label><input type="checkbox" name="riskFactors" value="sedentary"> Sedentary lifestyle</label>
+                                        <label><input type="checkbox" name="riskFactors" value="age"> Age over 45</label>
+                                        <label><input type="checkbox" name="riskFactors" value="hypertension"> High blood pressure</label>
+                                        <label><input type="checkbox" name="riskFactors" value="gestational"> Previous gestational diabetes</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Lifestyle Factors:</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" name="lifestyle" value="poor diet"> Poor diet habits</label>
+                                        <label><input type="checkbox" name="lifestyle" value="stress"> High stress levels</label>
+                                        <label><input type="checkbox" name="lifestyle" value="smoking"> Smoking</label>
+                                        <label><input type="checkbox" name="lifestyle" value="alcohol"> Excessive alcohol</label>
+                                        <label><input type="checkbox" name="lifestyle" value="sleep"> Poor sleep quality</label>
+                                        <label><input type="checkbox" name="lifestyle" value="exercise"> Regular exercise</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age">Age:</label>
+                                    <input type="number" id="age" placeholder="e.g., 35" min="1" max="120">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bmi">BMI (if known):</label>
+                                    <input type="number" id="bmi" placeholder="e.g., 25.5" min="10" max="50" step="0.1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-search"></i>
+                            Analyze Symptoms
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Management Tab -->
+                <div class="tab-panel" id="manage">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-pills"></i> Diabetes Management</h2>
+                        <p>Get personalized management recommendations and lifestyle guidance</p>
+                    </div>
+                    
+                    <form class="query-form" id="manageForm">
+                        <div class="form-group">
+                            <label for="manageQuery">What would you like help with?</label>
+                            <textarea 
+                                id="manageQuery" 
+                                placeholder="e.g., What are the best dietary recommendations for managing Type 2 diabetes?"
+                                rows="4"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="diabetesType">Diabetes Type:</label>
+                                <select id="diabetesType">
+                                    <option value="">Select type</option>
+                                    <option value="Type 1">Type 1</option>
+                                    <option value="Type 2">Type 2</option>
+                                    <option value="Gestational">Gestational</option>
+                                    <option value="Prediabetes">Prediabetes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currentMeds">Current Medications:</label>
+                                <input type="text" id="currentMeds" placeholder="e.g., Metformin, Insulin">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Lifestyle Factors:</label>
+                            <div class="lifestyle-inputs">
+                                <input type="text" placeholder="Diet type" id="dietType">
+                                <input type="text" placeholder="Exercise routine" id="exerciseRoutine">
+                                <input type="text" placeholder="Other factors" id="otherFactors">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-heart"></i>
+                            Get Management Advice
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Assessment Tab -->
+                <div class="tab-panel" id="assess">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-clipboard-list"></i> General Assessment</h2>
+                        <p>Get comprehensive diabetes information and educational content</p>
+                    </div>
+                    
+                    <form class="query-form" id="assessForm">
+                        <div class="form-group">
+                            <label for="assessQuery">What would you like to know about diabetes?</label>
+                            <textarea 
+                                id="assessQuery" 
+                                placeholder="e.g., Can you explain the difference between Type 1 and Type 2 diabetes?"
+                                rows="4"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="maxLength">Response Length:</label>
+                                <select id="maxLength">
+                                    <option value="300">Short (300 words)</option>
+                                    <option value="500" selected>Medium (500 words)</option>
+                                    <option value="800">Long (800 words)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="temperature">Response Style:</label>
+                                <select id="temperature">
+                                    <option value="0.3">Precise & Clinical</option>
+                                    <option value="0.7" selected>Balanced</option>
+                                    <option value="0.9">Conversational</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-question-circle"></i>
+                            Get Information
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Response Section -->
+            <div class="response-section" id="responseSection" style="display: none;">
+                <div class="response-header">
+                    <h3><i class="fas fa-robot"></i> AI Response</h3>
+                    <div class="response-meta">
+                        <span class="task-type" id="taskType"></span>
+                        <span class="inference-time" id="inferenceTime"></span>
+                    </div>
+                </div>
+                <div class="response-content" id="responseContent"></div>
+                <div class="response-actions">
+                    <button class="action-btn" onclick="copyResponse()">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <button class="action-btn" onclick="clearResponse()">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Analyzing your query...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Medical Disclaimer:</strong> This AI assistant is for educational purposes only and should not replace professional medical advice. Always consult with a qualified healthcare provider for medical decisions.
+            </div>
+            <div class="footer-info">
+                <p>Diabetes AI Assistant v1.0.0 | Demo Mode</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js?v=2.0"></script>
+</body>
+</html>

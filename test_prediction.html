@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Diabetes Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-case {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-case h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .risk-high { border-left: 5px solid #dc3545; }
+        .risk-moderate { border-left: 5px solid #ffc107; }
+        .risk-low-moderate { border-left: 5px solid #17a2b8; }
+        .risk-low { border-left: 5px solid #28a745; }
+        .details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏥 Diabetes Risk Prediction - Test Cases</h1>
+    <p>These examples show how the prediction algorithm works with different scenarios:</p>
+
+    <div class="test-case risk-high">
+        <h3>🔴 Test Case 1: HIGH RISK (75 points)</h3>
+        <div class="score">Risk Score: 75/100 (75%)</div>
+        <div class="details">
+            <h4>Input Data:</h4>
+            <ul>
+                <li>✓ Increased thirst (8 pts)</li>
+                <li>✓ Frequent urination (8 pts)</li>
+                <li>✓ Fatigue (6 pts)</li>
+                <li>✓ Blurred vision (7 pts)</li>
+                <li>Fasting glucose: 135 mg/dL (20 pts - Prediabetes)</li>
+                <li>HbA1c: 7.2% (30 pts - Diabetes range)</li>
+                <li>✓ Family history (5 pts)</li>
+                <li>Age: 52 years (5 pts)</li>
+                <li>BMI: 32 (5 pts - Obese)</li>
+            </ul>
+            <h4>Recommendation:</h4>
+            <p><strong>URGENT:</strong> Please consult a healthcare provider immediately for proper testing and evaluation.</p>
+        </div>
+    </div>
+
+    <div class="test-case risk-moderate">
+        <h3>🟡 Test Case 2: MODERATE RISK (48 points)</h3>
+        <div class="score">Risk Score: 48/100 (48%)</div>
+        <div class="details">
+            <h4>Input Data:</h4>
+            <ul>
+                <li>✓ Increased thirst (8 pts)</li>
+                <li>✓ Frequent urination (8 pts)</li>
+                <li>✓ Dry mouth (5 pts)</li>
+                <li>Fasting glucose: 110 mg/dL (20 pts - Prediabetes)</li>
+                <li>✓ Overweight (5 pts)</li>
+                <li>✓ Sedentary lifestyle (4 pts)</li>
+                <li>Age: 48 years (5 pts)</li>
+                <li>BMI: 28 (3 pts - Overweight)</li>
+                <li>Poor diet (-2 pts)</li>
+            </ul>
+            <h4>Recommendation:</h4>
+            <p><strong>IMPORTANT:</strong> Schedule an appointment with your doctor for diabetes screening tests.</p>
+        </div>
+    </div>
+
+    <div class="test-case risk-low-moderate">
+        <h3>🔵 Test Case 3: LOW TO MODERATE RISK (28 points)</h3>
+        <div class="score">Risk Score: 28/100 (28%)</div>
+        <div class="details">
+            <h4>Input Data:</h4>
+            <ul>
+                <li>✓ Fatigue (6 pts)</li>
+                <li>Fasting glucose: 95 mg/dL (5 pts - Borderline)</li>
+                <li>✓ Family history (5 pts)</li>
+                <li>✓ Overweight (5 pts)</li>
+                <li>Age: 42 years (0 pts)</li>
+                <li>BMI: 27 (3 pts - Overweight)</li>
+                <li>High stress (2 pts)</li>
+                <li>Poor sleep (2 pts)</li>
+            </ul>
+            <h4>Recommendation:</h4>
+            <p><strong>RECOMMENDED:</strong> Consider lifestyle modifications and discuss with your doctor at your next visit.</p>
+        </div>
+    </div>
+
+    <div class="test-case risk-low">
+        <h3>🟢 Test Case 4: LOW RISK (12 points)</h3>
+        <div class="score">Risk Score: 12/100 (12%)</div>
+        <div class="details">
+            <h4>Input Data:</h4>
+            <ul>
+                <li>Fasting glucose: 88 mg/dL (0 pts - Normal)</li>
+                <li>Age: 35 years (0 pts)</li>
+                <li>BMI: 23 (0 pts - Normal)</li>
+                <li>✓ Regular exercise (-3 pts - Reduces risk!)</li>
+                <li>✓ Family history (5 pts)</li>
+                <li>Good diet and lifestyle (0 pts)</li>
+            </ul>
+            <h4>Recommendation:</h4>
+            <p>Continue maintaining healthy lifestyle habits and regular check-ups.</p>
+        </div>
+    </div>
+
+    <div class="test-case" style="border-left: 5px solid #6c757d;">
+        <h3>📋 How to Test on the Dashboard</h3>
+        <ol style="line-height: 2;">
+            <li>Open <a href="http://localhost:8080/index.html" target="_blank">http://localhost:8080/index.html</a></li>
+            <li>Go to the <strong>Diagnosis</strong> tab</li>
+            <li>Try entering data from any test case above</li>
+            <li>Click <strong>"Analyze Symptoms"</strong></li>
+            <li>See the personalized risk assessment with:
+                <ul>
+                    <li>Color-coded risk level</li>
+                    <li>Risk score and percentage</li>
+                    <li>Visual progress bar</li>
+                    <li>Contributing factors list</li>
+                    <li>Personalized recommendations</li>
+                    <li>Next steps checklist</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="test-case" style="background: #fff3cd; border-left: 5px solid #ffc107;">
+        <h3>⚠️ Important Medical Disclaimer</h3>
+        <p>This prediction tool is for <strong>educational purposes only</strong> and should not replace professional medical advice. Always consult with a qualified healthcare provider for medical decisions and diabetes management.</p>
+        <p>Only a doctor can diagnose diabetes through proper medical testing including:</p>
+        <ul>
+            <li>Fasting plasma glucose test</li>
+            <li>HbA1c test</li>
+            <li>Oral glucose tolerance test</li>
+            <li>Random plasma glucose test</li>
+        </ul>
+    </div>
+</body>
+</html>

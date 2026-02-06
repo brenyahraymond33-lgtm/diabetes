@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: diabetes-dashboard
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REDIS_URL
+        sync: false
+    
+  - type: pserv
+    name: diabetes-postgres
+    env: docker
+    dockerfilePath: ./Dockerfile.postgres
+    plan: starter
+    disk:
+      name: postgres-data
+      mountPath: /var/lib/postgresql/data
+      sizeGB: 1
+    envVars:
+      - key: POSTGRES_DB
+        value: diabetes_llm
+      - key: POSTGRES_USER
+        value: postgres
+      - key: POSTGRES_PASSWORD
+        generateValue: true
+
+  - type: redis
+    name: diabetes-redis
+    plan: starter
+    maxmemoryPolicy: allkeys-lru

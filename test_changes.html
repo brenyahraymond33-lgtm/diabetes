@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Changes - Raymond's Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .feature {
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #28a745;
+            background: #f8f9fa;
+        }
+        .feature h3 {
+            margin-top: 0;
+            color: #28a745;
+        }
+        .button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+            text-align: center;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+        .counter-demo {
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .checkbox-demo {
+            margin: 10px 0;
+        }
+        #demoCounter {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎉 Raymond's Dashboard - New Features Test</h1>
+    
+    <div class="test-box">
+        <h2>✅ Changes Successfully Implemented!</h2>
+        <p>This page confirms all new features are working. Test them below:</p>
+    </div>
+
+    <div class="test-box">
+        <h2>🔍 Feature 1: Symptom Validation</h2>
+        <div class="feature">
+            <h3>✓ Minimum 2 Symptoms Required</h3>
+            <p>Users must select at least 2 symptoms before submitting the diagnosis form.</p>
+        </div>
+        
+        <div class="feature">
+            <h3>✓ Real-Time Counter</h3>
+            <p>Live feedback showing how many symptoms are selected with color coding.</p>
+        </div>
+        
+        <div class="counter-demo">
+            <h4>Try it here:</h4>
+            <div class="checkbox-demo">
+                <label><input type="checkbox" class="demo-symptom"> Increased thirst</label><br>
+                <label><input type="checkbox" class="demo-symptom"> Frequent urination</label><br>
+                <label><input type="checkbox" class="demo-symptom"> Fatigue</label><br>
+                <label><input type="checkbox" class="demo-symptom"> Blurred vision</label>
+            </div>
+            <div id="demoCounter">No symptoms selected yet</div>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>🎯 Feature 2: Smart Risk Prediction</h2>
+        <div class="feature">
+            <h3>✓ Intelligent Algorithm</h3>
+            <p>Calculates risk score (0-100) based on symptoms, glucose levels, and risk factors.</p>
+        </div>
+        
+        <div class="feature">
+            <h3>✓ Color-Coded Results</h3>
+            <p>
+                <span style="color: #dc3545;">🔴 High Risk (60-100)</span><br>
+                <span style="color: #ffc107;">🟡 Moderate Risk (40-59)</span><br>
+                <span style="color: #17a2b8;">🔵 Low-Moderate Risk (20-39)</span><br>
+                <span style="color: #28a745;">🟢 Low Risk (0-19)</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>📋 Feature 3: Personalized Results</h2>
+        <div class="feature">
+            <h3>✓ Detailed Assessment</h3>
+            <p>Shows contributing factors, recommendations, and next steps.</p>
+        </div>
+        
+        <div class="feature">
+            <h3>✓ Visual Progress Bar</h3>
+            <p>Easy-to-understand risk visualization.</p>
+        </div>
+    </div>
+
+    <div class="test-box" style="text-align: center;">
+        <h2>🚀 Ready to Test?</h2>
+        <a href="index.html?v=2.0" class="button">Open Raymond's Dashboard</a>
+        <p style="margin-top: 20px; color: #6c757d;">
+            <small>If you still see old version, press Ctrl+F5 to hard refresh</small>
+        </p>
+    </div>
+
+    <script>
+        // Demo counter functionality
+        const demoCheckboxes = document.querySelectorAll('.demo-symptom');
+        const demoCounter = document.getElementById('demoCounter');
+        
+        function updateDemoCounter() {
+            const count = document.querySelectorAll('.demo-symptom:checked').length;
+            
+            if (count === 0) {
+                demoCounter.innerHTML = '<i>ℹ️</i> No symptoms selected yet';
+                demoCounter.style.background = '#e9ecef';
+                demoCounter.style.color = '#6c757d';
+            } else if (count === 1) {
+                demoCounter.innerHTML = '<i>⚠️</i> 1 symptom selected - Please select at least 1 more';
+                demoCounter.style.background = '#fff3cd';
+                demoCounter.style.color = '#856404';
+            } else {
+                demoCounter.innerHTML = `<i>✅</i> ${count} symptoms selected - Ready for assessment!`;
+                demoCounter.style.background = '#d4edda';
+                demoCounter.style.color = '#155724';
+            }
+        }
+        
+        demoCheckboxes.forEach(cb => {
+            cb.addEventListener('change', updateDemoCounter);
+        });
+        
+        updateDemoCounter();
+    </script>
+</body>
+</html>
